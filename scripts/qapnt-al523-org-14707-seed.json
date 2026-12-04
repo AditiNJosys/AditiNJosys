@@ -1,0 +1,66 @@
+{
+  "org_id": 14707,
+  "jira": "https://josysglobal.atlassian.net/browse/AL-523",
+  "notes": [
+    "Use a JWT for org 14707 when calling the threat-management serviceability API on QAPNT.",
+    "POST /api/v1/serviceability/threat-monitoring/threats (201).",
+    "Until ledger_linked ships, UI treats identity as unlinked when entity.uuid and entity_snapshot.employee_id are null.",
+    "Replace ORG_DOMAIN with the org default domain (monitored identifier). Use a real ledger employee for the linked row."
+  ],
+  "threats": [
+    {
+      "dedupe_key": "al523-14707-linked-regression",
+      "title": "AL-523 regression — ledger-linked identity",
+      "description": "Known Josys employee; list should show name + email with profile link.",
+      "severity": "high",
+      "threat_type": "credentials_compromised",
+      "entity_type": "identity",
+      "entity_email": "REPLACE_WITH_LEDGER_EMPLOYEE_EMAIL@ORG_DOMAIN",
+      "entity_uuid": "REPLACE_WITH_LEDGER_EMPLOYEE_UUID",
+      "entity_first_name": "REPLACE_FIRST",
+      "entity_last_name": "REPLACE_LAST",
+      "entity_snapshot": {
+        "employee_id": "REPLACE_EMPLOYEE_ID",
+        "uuid": "REPLACE_WITH_LEDGER_EMPLOYEE_UUID",
+        "email": "REPLACE_WITH_LEDGER_EMPLOYEE_EMAIL@ORG_DOMAIN",
+        "first_name": "REPLACE_FIRST",
+        "last_name": "REPLACE_LAST",
+        "type": "Employee"
+      },
+      "detected_on_primary_domain": "login.example.com",
+      "exposure_context": { "username": "REPLACE_WITH_LEDGER_EMPLOYEE_EMAIL@ORG_DOMAIN", "source": "serviceability", "scenario": "al523_linked" }
+    },
+    {
+      "dedupe_key": "al523-14707-unlinked-email-only",
+      "title": "AL-523 — shadow user (email only, not in ledger)",
+      "description": "Unknown user: email on org domain, no ledger match.",
+      "severity": "critical",
+      "threat_type": "credentials_compromised",
+      "entity_type": "identity",
+      "entity_email": "shadow.unknown@ORG_DOMAIN",
+      "entity_snapshot": {
+        "email": "shadow.unknown@ORG_DOMAIN"
+      },
+      "detected_on_primary_domain": "portal.example.com",
+      "exposure_context": { "username": "shadow.unknown@ORG_DOMAIN", "source": "serviceability", "scenario": "al523_unlinked_email" }
+    },
+    {
+      "dedupe_key": "al523-14707-unlinked-flare-name",
+      "title": "AL-523 — shadow user (Flare display name + email)",
+      "description": "Name from Flare but no ledger identity.",
+      "severity": "medium",
+      "threat_type": "credentials_compromised",
+      "entity_type": "identity",
+      "entity_email": "alice.smith@ORG_DOMAIN",
+      "entity_first_name": "Alice",
+      "entity_last_name": "Smith",
+      "entity_snapshot": {
+        "email": "alice.smith@ORG_DOMAIN",
+        "first_name": "Alice",
+        "last_name": "Smith"
+      },
+      "detected_on_primary_domain": "sso.example.com",
+      "exposure_context": { "username": "alice.smith@ORG_DOMAIN", "source": "serviceability", "scenario": "al523_unlinked_name_email" }
+    }
+  ]
+}
